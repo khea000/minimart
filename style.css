@@ -1,0 +1,310 @@
+/* --- Reset & basic --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: linear-gradient(135deg, #f0f9ff, #ffffff);
+  color: #1f2937;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* --- Header --- */
+header {
+  background: linear-gradient(90deg, #213453, #191949);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  background: linear-gradient(90deg, #ffffff, #c7d2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header i {
+  color: #f9fafb;
+  transition: color 0.3s;
+}
+
+header i:hover {
+  color: #fde047;
+}
+
+/* --- Product Cards --- */
+.product-card {
+  background: linear-gradient(135deg, #ffffff, #f0f9ff);
+  border-radius: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.05);
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(59, 130, 246, 0.15);
+}
+
+.product-card h3 {
+  background: linear-gradient(90deg, #000000, #000000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- Buttons --- */
+button {
+  transition: all 0.25s ease;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* --- Toast notifications --- */
+.toast-notification {
+  animation: slideIn 0.4s ease, fadeOut 0.5s ease 2.8s forwards;
+  background: linear-gradient(135deg, #2563eb, #6366f1);
+  color: white;
+  border-left: 4px solid #facc15;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* --- Modal (Product & Cart) --- */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px) saturate(180%);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  transition: all 0.3s ease;
+}
+
+#productModal,
+#cartModal {
+  background-color: rgba(15, 23, 42, 0.6);
+  transition: opacity 0.3s ease;
+}
+
+#productModal:not(.hidden),
+#cartModal:not(.hidden) {
+  display: flex !important;
+  animation: fadeInScale 0.3s ease;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- Cart Buttons --- */
+.qty-decrease,
+.qty-increase {
+  background-color: #e0e7ff;
+  color: #1e3a8a;
+  font-weight: bold;
+  transition: background-color 0.25s;
+}
+
+.qty-decrease:hover,
+.qty-increase:hover {
+  background-color: #c7d2fe;
+}
+
+/* --- Remove button --- */
+.remove-item i {
+  color: #ef4444;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.remove-item:hover i {
+  transform: rotate(-10deg);
+  color: #b91c1c;
+}
+
+/* --- Search bar --- */
+input[type="search"] {
+  background: #ffffff;
+  color: black;
+  font-family: sans-serif;
+  border: 2px solid #93c5fd;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.25s;
+}
+
+input[type="search"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+}
+
+/* --- Footer --- */
+footer {
+  background: linear-gradient(90deg, #ffffff, #ffffff);
+  color: white
+  text-align: center;
+  padding: 1.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-top: 2rem;
+}
+
+footer a {
+  color: #fde047;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #93c5fd;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3b82f6;
+}
+
+/* --- Loader animation --- */
+#loader i {
+  animation: pulse 1.2s infinite ease-in-out;
+  color: #3b82f6;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* --- DARK MODE (.dark class) --- */
+html.dark body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f1f5f9;
+}
+
+html.dark header {
+  background: linear-gradient(90deg, #1e3a8a, #312e81);
+}
+
+html.dark .product-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .product-card h3 {
+  background: linear-gradient(90deg, #60a5fa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.dark .toast-notification {
+  background: linear-gradient(135deg, #1d4ed8, #4338ca);
+  color: #fef3c7;
+}
+
+html.dark footer {
+  background: linear-gradient(90deg, #1e3a8a, #312e81);
+}
+
+html.dark input[type="search"] {
+  background-color: rgba(51, 65, 85, 0.7);
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+#checkoutForm input,
+#checkoutForm textarea {
+  transition: all 0.2s ease;
+}
+
+#checkoutForm input:focus,
+#checkoutForm textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* --- Product Badges --- */
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  padding: 0.35rem 0.6rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(6px);
+  animation: badgeFadeIn 0.5s ease;
+}
+
+.product-badge.hot {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+}
+
+.product-badge.best {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+}
+
+.product-badge.promo {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.4);
+}
+
+@keyframes badgeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
